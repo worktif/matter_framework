@@ -27,12 +27,36 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     :return: None
     """
     current_dir = os.path.dirname(__file__)
-    output_folder_dat = os.path.join(current_dir, out_dir_rel)
-    os.makedirs(output_folder_dat, exist_ok=True)
-    output_extended_folder_dat = os.path.join(output_folder_dat, 'extended')
+    output_folder_data: str = os.path.join(current_dir, out_dir_rel)
+    os.makedirs(output_folder_data, exist_ok=True)
+    output_extended_folder_dat = os.path.join(output_folder_data, 'extended')
     os.makedirs(output_extended_folder_dat, exist_ok=True)
 
     P: CosmologyParams = res["P"]
+
+    # plot_entanglement_eos(result=res, output_folder_data=output_folder_data)
+    """Figure: w_ent(N) – entanglement equation of state."""
+    N = res["N"]
+    w_ent = res["w"]
+
+    """
+    Plots the relative modification of the Hubble rate
+    δH = (H_ent - H_bg) / H_bg as a function of e-folds N.
+    """
+    # Relative modification δH = (H_ent - H_bg)/H_bg
+    delta_H = (res["H_ent"] - res["H_baseline"]) / res["H_baseline"]
+    plt.figure()
+    plt.plot(N, delta_H * 100.0)
+    plt.axhline(0.0, linestyle="--")
+    plt.xlabel("e-folds N", fontsize=12)
+    plt.ylabel(r"$\delta H / H_{\mathrm{bg}}$ [%]", fontsize=12)
+    plt.title("Relative Hubble rate modification from entanglement", fontsize=12)
+    plt.grid(True, which='both', ls='--', alpha=0.6)
+    plt.tight_layout()
+    output_file = os.path.join(output_folder_data, f'Relative_Hubble_Modification.png')
+    plt.savefig(output_file, dpi=300, bbox_inches="tight")
+    plt.clf()
+    plt.close()
 
     # 4) Conservation residual
     plt.figure()
@@ -43,7 +67,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.title("Conservation residual (should be ~0)", fontsize=13)
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Conservation_Residual.png')
+    output_file = os.path.join(output_folder_data, f'Conservation_Residual.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -58,7 +82,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.xscale("log")
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Decoherence_occupancy_profile.png')
+    output_file = os.path.join(output_folder_data, f'Decoherence_occupancy_profile.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -73,7 +97,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.xscale("log")
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Freeze_out_e_fold_N.png')
+    output_file = os.path.join(output_folder_data, f'Freeze_out_e_fold_N.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -88,7 +112,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.xscale("log")
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Generalized_consistency_ratio.png')
+    output_file = os.path.join(output_folder_data, f'Generalized_consistency_ratio.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -103,7 +127,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.title("Stability: z^2 = 2 a^2 epsilon_H / c_s^2", fontsize=13)
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Mukhanov_Sasaki_Variable.png')
+    output_file = os.path.join(output_folder_data, f'Mukhanov_Sasaki_Variable.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -118,7 +142,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.xscale("log")
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Ring_down_damping_factor.png')
+    output_file = os.path.join(output_folder_data, f'Ring_down_damping_factor.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -132,7 +156,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.title("Scalar power spectrum (with ring-down)", fontsize=13)
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Scalar_Power_Spectrum.png')
+    output_file = os.path.join(output_folder_data, f'Scalar_Power_Spectrum.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -149,7 +173,7 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.xscale("log")
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Target_curve_for_generalized_consistency.png')
+    output_file = os.path.join(output_folder_data, f'Target_curve_for_generalized_consistency.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -163,11 +187,10 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.title("Tensor power spectrum", fontsize=13)
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Tensor_Power_Spectrum.png')
+    output_file = os.path.join(output_folder_data, f'Tensor_Power_Spectrum.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
-
 
     # 14) n_t(k)
     plt.figure()
@@ -179,17 +202,10 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.xscale("log")
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_folder_dat, f'Tensor_tilt_n_t.png')
+    output_file = os.path.join(output_folder_data, f'Tensor_tilt_n_t.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
-
-
-
-
-
-
-
 
     # 1) H(N)
     plt.figure()
@@ -263,8 +279,6 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.clf()
     plt.close()
 
-
-
     # 11) P_zeta(k) (no ring-down)
     plt.figure()
     plt.loglog(res["ks"], res["Pz"])
@@ -274,7 +288,8 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.title("Scalar power spectrum (no ring-down)", fontsize=13)
     plt.grid(True, which='both', ls='--', alpha=0.6)
     plt.tight_layout()
-    output_file = os.path.join(output_extended_folder_dat, f'Post_Act_Occupation_Number_Entanglement-Enhanced Occupation.png')
+    output_file = os.path.join(output_extended_folder_dat,
+                               f'Post_Act_Occupation_Number_Entanglement-Enhanced Occupation.png')
     plt.savefig(output_file)
     plt.clf()
     plt.close()
@@ -293,7 +308,6 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.clf()
     plt.close()
 
-
     # 16) n_s - 1
     plt.figure()
     plt.plot(res["ks"], res["n_s_minus_1"])
@@ -308,5 +322,3 @@ def plot_charts(res: Dict[str, Any], out_dir_rel: str = "../experimental_data/pl
     plt.savefig(output_file)
     plt.clf()
     plt.close()
-
-

@@ -46,14 +46,22 @@ from src.utils.plot_utils import plot_charts
 
 # Define cosmological parameters
 P = CosmologyParams(
-    Omega_r0=9.2e-5, Omega_m0=0.315, Omega_L0=0.684,
-    Omega_ent0=1e-5,  # smaller, so the background doesn't roll off too quickly into de Sitter
-    epsilon=0.01,  # change w_ent more slowly
-    DeltaN=50.0,  # long plateau => almost const ε_H
-    N0=-3.0,  # act before pivot, so the pivot lies on a plateau
+    Omega_r0=9.2e-5,
+    Omega_m0=0.315,
+    Omega_L0=0.684,
+
+    Omega_ent0=0.05,  # ~5% of critical density today
+    epsilon=0.05,  # EoS deformation
+    DeltaN=4.0,  # plateau length by N
+    N0=-4.0,  # act a few e-folds to "0"
+
     c_s_scalar=1.0,
-    n0=0.4, k0=k_phys_to_code(0.05), sigma_ln_k=0.4,
-    Gamma_over_H=3.0, A_ring=0.02, phi_ring=0.0
+    n0=0.4,
+    k0=k_phys_to_code(0.05),
+    sigma_ln_k=0.4,
+    Gamma_over_H=3.0,
+    A_ring=0.02,
+    phi_ring=0.0
 )
 
 # Finalize internal parameter scaling

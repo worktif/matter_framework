@@ -1,5 +1,6 @@
 # Manifest: CSV -> figure mapping
 N_Hubble_rate.csv -> Hubble_rate.png
+N_delta_H.csv -> Relative_Hubble_Modification.png
 N_w_ent.csv -> Entanglement_Equation_of_State.png
 N_rho_ent.csv -> Entanglement_Energy_Density.png
 N_conservation_residual.csv -> Conservation_Residual.png
