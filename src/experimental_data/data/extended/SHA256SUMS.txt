@@ -1,0 +1,8 @@
+e24371aa8f39bb8cc44a97ec70bc0a12c6d692c97711b84e559826ed8cad9e7c  ./src/experimental_data/data/extended/N_Hubble_rate.csv
+fc4be6c99ae1f536897206a7f3e2b1b12af071367e032e9c6259a6a6c1ce0a1d  ./src/experimental_data/data/extended/N_conformal_time_eta.csv
+c44f8cd811b57c67e3e12ee30b88e23523fcba8c4a75a8b741963f7e1b25615c  ./src/experimental_data/data/extended/N_epsH.csv
+c67066ba4c8838ac6b21c71fbc59c8ce5321856b7c290d3b69adadb6e67f13d9  ./src/experimental_data/data/extended/N_rho_ent.csv
+281ab518790af084fe6126a16e16c8a516bc355a27f03412cc0ff5478ada6103  ./src/experimental_data/data/extended/N_w_ent.csv
+7bf0e62331181da5b805b044c3f297ba612742e8e96e78e083205a12753e3427  ./src/experimental_data/data/extended/k_vs_Pzeta_no_ring.csv
+82177f225aa9fa14abb9a415ec56228e6e8f9b81aabf3387c9af717cc5a7270e  ./src/experimental_data/data/extended/k_vs_r.csv
+bfb73358739db80120876227378d3cef978b537086dab812980b899288c3b973  ./src/experimental_data/data/extended/k_vs_scalar_tilt.csv
