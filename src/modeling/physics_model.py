@@ -413,12 +413,26 @@ def compute_background_and_spectra(P: CosmologyParams,
     N = np.linspace(N_min, N_max, nN)
     a = np.exp(N)
     H = H_over_H0(N, P) * P.H0
+
     eps = eps_H(N, H)
     w = w_ent(N, P.epsilon, P.DeltaN, P.N0)
     rho_ent = rho_ent_over_rhoc0(N, P.N0, P.epsilon, P.DeltaN, P.Omega_ent0)
     eta = conformal_time(N, H)
     # slow-roll derivative for filtering: η_H ≡ d ln ε / dN
     deps_dN = np.gradient(eps, N, edge_order=2)
+
+    # Baseline background without the entanglement component:
+    # move Ω_ent0 into curvature so that Ω_r0 + Ω_m0 + Ω_L0 + Ω_k0^baseline = 1
+    Omega_k0_baseline = P.Omega_k0 + P.Omega_ent0
+
+    term_r0 = P.Omega_r0 * np.exp(-4.0 * N)
+    term_m0 = P.Omega_m0 * np.exp(-3.0 * N)
+    term_L0 = P.Omega_L0 * np.ones_like(N)
+    term_k0 = Omega_k0_baseline * np.exp(-2.0 * N)
+
+    H2_bg = term_r0 + term_m0 + term_L0 + term_k0
+    H2_bg = np.clip(H2_bg, 1e-30, None)
+    H_bg = np.sqrt(H2_bg) * P.H0
 
     # acceleration window
     win = inflation_window_mask(N, eps, P.N0, eps_max=1.0)
@@ -492,7 +506,7 @@ def compute_background_and_spectra(P: CosmologyParams,
     etaH_vals = np.array([float(np.interp(r["N_star"], N, deps_dN)) / max(float(np.interp(r["N_star"], N, eps)), 1e-30)
                           for r in rows])
 
-    return dict(P=P, N=N, a=a, H=H, eps=eps, w=w, rho_ent=rho_ent, eta=eta,
+    return dict(P=P, N=N, a=a, H=H, H_baseline=H_bg, H_ent=H, eps=eps, w=w, rho_ent=rho_ent, eta=eta,
                 ks=ks[:len(Pz_ring)], Pz=Pz, Pz_ring=Pz_ring, Pt=Pt, r=rvals, n_t=n_t,
                 ratio=ratio, nbar=nbar, ring_damp=ring_damp, N_star=N_star,
                 n_s_minus_1=n_s_minus_1,

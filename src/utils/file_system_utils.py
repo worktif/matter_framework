@@ -47,6 +47,7 @@ def save_data(res: dict, out_dir_rel: str = "../experimental_data/data") -> list
         the output CSV files to their corresponding figures.
     :rtype: list[str]
     """
+
     P = res["P"]
     current_dir = os.path.dirname(__file__)
     out_dir = os.path.join(current_dir, out_dir_rel)
@@ -58,6 +59,10 @@ def save_data(res: dict, out_dir_rel: str = "../experimental_data/data") -> list
     resid = conservation_residual(res["N"], res["rho_ent"], res["w"])
     z2 = stability_z2(res["N"], res["a"], res["eps"], P.c_s_scalar)
     target_consistency = P.c_s_scalar / (1.0 + 2.0 * res["nbar"])
+
+    # Relative Hubble modification due to entanglement:
+    # δH = (H_ent - H_bg) / H_bg
+    delta_H = (res["H_ent"] - res["H_baseline"]) / res["H_baseline"]
 
     _write_csv(os.path.join(out_dir, "N_conservation_residual.csv"),
                {"N": res["N"], "residual": resid})
@@ -89,6 +94,8 @@ def save_data(res: dict, out_dir_rel: str = "../experimental_data/data") -> list
     _write_csv(os.path.join(out_dir, "k_vs_n_t.csv"),
                {"k_code": res["ks"], "n_t": res["n_t"]})
 
+    _write_csv(os.path.join(out_dir, "N_delta_H.csv"),
+               {"N": res["N"], "delta_H": delta_H})
 
 
 
@@ -109,6 +116,11 @@ def save_data(res: dict, out_dir_rel: str = "../experimental_data/data") -> list
     _write_csv(os.path.join(output_extended_folder_dat, "N_conformal_time_eta.csv"),
                {"N": res["N"], "eta": res["eta"]})
 
+
+
+
+
+    # CSV files – one per figure
     _write_csv(os.path.join(output_extended_folder_dat, "k_vs_Pzeta_no_ring.csv"),
                {"k_code": res["ks"], "P_zeta": res["Pz"]})
 
@@ -142,6 +154,7 @@ def save_data(res: dict, out_dir_rel: str = "../experimental_data/data") -> list
              # background
              N=res["N"], a=res["a"], H_over_H0=res["H"], eps_H=res["eps"],
              w_ent=res["w"], rho_ent_over_rhoc0=res["rho_ent"], eta=res["eta"],
+             delta_H=delta_H,
              # k-dependent
              k_code=res["ks"], N_star=res["N_star"], nbar=res["nbar"],
              P_zeta=res["Pz"], P_zeta_ring=res["Pz_ring"], P_t=res["Pt"], r=res["r"],
@@ -159,6 +172,7 @@ def save_data(res: dict, out_dir_rel: str = "../experimental_data/data") -> list
     manifest_lines = [
         "# Manifest: CSV -> figure mapping",
         "N_Hubble_rate.csv -> Hubble_rate.png",
+        "N_delta_H.csv -> Relative_Hubble_Modification.png",
         "N_w_ent.csv -> Entanglement_Equation_of_State.png",
         "N_rho_ent.csv -> Entanglement_Energy_Density.png",
         "N_conservation_residual.csv -> Conservation_Residual.png",
